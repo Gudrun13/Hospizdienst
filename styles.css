@@ -390,3 +390,10 @@ footer{padding:48px 0 32px;border-top:1px solid var(--line);}
 .row .banner-flat{margin-bottom:56px;}
 .kontakt-aufklapp{margin-top:36px;max-width:480px;}
 .kontakt-aufklapp .contact-form{margin-top:16px;}
+
+/* Angebotsseiten: Zurueck-Link und Nachbarthemen */
+.zurueck-link{display:inline-block;font-size:0.875rem;font-weight:700;color:var(--green-deep);margin-bottom:18px;}
+.zurueck-link:hover{text-decoration:underline;}
+.page-header.kinder .zurueck-link{color:var(--orange-deep);}
+.angebot-ende{border-top:1px solid var(--line);padding:36px 0 48px;}
+.angebot-ende .nachbar{font-size:0.938rem;color:var(--ink-soft);margin-bottom:14px;}
