@@ -9,19 +9,19 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Ambulanter Hospizdienst WHV-FRI — Start</title>
 <meta name="description" content="Eine schwere Diagnose verändert alles: Wir begleiten Menschen mit einer schweren oder lebensbedrohlichen Erkrankung und ihre Angehörigen, so lange es gebraucht wird, kostenfrei und unabhängig von Konfession.">
-<link rel="canonical" href="https://gudrun13.github.io/Hospizdienst/">
+<link rel="canonical" href="https://hospiz-whv-fri.de/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ambulanter Hospizdienst Wilhelmshaven-Friesland e. V.">
 <meta property="og:title" content="Ambulanter Hospizdienst WHV-FRI — Start">
 <meta property="og:description" content="Eine schwere Diagnose verändert alles: Wir begleiten Menschen mit einer schweren oder lebensbedrohlichen Erkrankung und ihre Angehörigen, so lange es gebraucht wird, kostenfrei und unabhängig von Konfession.">
-<meta property="og:url" content="https://gudrun13.github.io/Hospizdienst/">
+<meta property="og:url" content="https://hospiz-whv-fri.de/">
 <meta property="og:locale" content="de_DE">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "NGO",
   "name": "Ambulanter Hospizdienst Wilhelmshaven-Friesland e. V.",
-  "url": "https://gudrun13.github.io/Hospizdienst/",
+  "url": "https://hospiz-whv-fri.de/",
   "telephone": "+49-4421-745258",
   "email": "info@hospiz-whv-fri.de",
   "address": {
@@ -34,7 +34,7 @@
   "areaServed": "Wilhelmshaven und Friesland"
 }
 </script>
-<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -136,10 +136,11 @@
       </div>
       <div class="contact-card"><h3>Bürozeiten</h3><p>Mo, Mi, Fr · 9:00–12:00 Uhr<br>und nach Vereinbarung</p></div>
     </div>
-    <!-- Versand folgt beim Umzug auf Strato (PHP-Mail-Skript), bis dahin bewusst ohne Funktion -->
     <details class="aufklapp kontakt-aufklapp">
       <summary>Lieber schreiben?</summary>
-    <form class="contact-form" onsubmit="return false">
+    <form class="contact-form" action="senden.php" method="post">
+      <input type="hidden" name="formular" value="kontakt">
+      <div class="hp-feld" aria-hidden="true"><label for="kontakt-website">Bitte leer lassen</label><input type="text" id="kontakt-website" name="website" tabindex="-1" autocomplete="off"></div>
       <div>
         <label for="kontakt-name">Name</label>
         <input type="text" id="kontakt-name" name="name" required>

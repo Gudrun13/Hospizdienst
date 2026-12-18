@@ -9,14 +9,14 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Ambulanter Hospizdienst WHV-FRI — Spenden</title>
 <meta name="description" content="Mit einer Spende oder Fördermitgliedschaft unterstützen Sie die kostenfreie Sterbebegleitung des Ambulanten Hospizdienstes Wilhelmshaven-Friesland.">
-<link rel="canonical" href="https://gudrun13.github.io/Hospizdienst/spenden.html">
+<link rel="canonical" href="https://hospiz-whv-fri.de/spenden.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ambulanter Hospizdienst Wilhelmshaven-Friesland e. V.">
 <meta property="og:title" content="Ambulanter Hospizdienst WHV-FRI — Spenden">
 <meta property="og:description" content="Mit einer Spende oder Fördermitgliedschaft unterstützen Sie die kostenfreie Sterbebegleitung des Ambulanten Hospizdienstes Wilhelmshaven-Friesland.">
-<meta property="og:url" content="https://gudrun13.github.io/Hospizdienst/spenden.html">
+<meta property="og:url" content="https://hospiz-whv-fri.de/spenden.html">
 <meta property="og:locale" content="de_DE">
-<link rel="stylesheet" href="styles.css?v=26">
+<link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -111,8 +111,9 @@
       <a href="dokumente/datenschutzhinweise-mitglieder.pdf" class="btn-line" target="_blank" rel="noopener">Datenschutzhinweise für Mitglieder (PDF)<span class="sr-only"> (öffnet in neuem Fenster)</span></a>
     </div>
 
-    <!-- Versand folgt beim Umzug auf Strato (PHP-Mail-Skript), bis dahin bewusst ohne Funktion -->
-    <form class="contact-form" onsubmit="return false" style="margin-top:40px;">
+    <form class="contact-form" action="senden.php" method="post" style="margin-top:40px;">
+      <input type="hidden" name="formular" value="mitglied">
+      <div class="hp-feld" aria-hidden="true"><label for="foerder-website">Bitte leer lassen</label><input type="text" id="foerder-website" name="website" tabindex="-1" autocomplete="off"></div>
       <h3>Oder online anmelden</h3>
       <p class="form-privacy-note" style="margin-top:0;">Die Einzugsermächtigung für den Mitgliedsbeitrag läuft weiterhin separat, per Aufnahmeantrag (siehe oben).</p>
       <div>

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gudrun13.github.io/Hospizdienst/sitemap.xml
+Sitemap: https://hospiz-whv-fri.de/sitemap.xml

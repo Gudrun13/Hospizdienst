@@ -1,0 +1,56 @@
+# Einstellungen für hospiz-whv-fri.de (Strato)
+
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Immer https und ohne www
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://hospiz-whv-fri.de/$1 [R=301,L]
+
+# Interne Dateien nicht ausliefern
+RewriteRule ^(scripts|entwurf-1|entwurf-2|alt)(/|$) - [R=404,L]
+RewriteRule ^(README\.md|\.git.*)$ - [R=404,L]
+
+# Alte Adressen der früheren Website (REDAXO) auf die neuen Seiten umleiten
+RewriteRule ^1-0-[^/]*\.html$ / [R=301,L,QSD]
+RewriteRule ^6-0-[^/]*\.html$ /datenschutz.html [R=301,L,QSD]
+RewriteRule ^7-0-[^/]*\.html$ /impressum.html [R=301,L,QSD]
+RewriteRule ^8-0-[^/]*\.html$ /sitemap.html [R=301,L,QSD]
+RewriteRule ^(12|13)-0-[^/]*\.html$ /index.html#kontakt [R=301,L,QSD,NE]
+RewriteRule ^(54|55|56)-0-[^/]*\.html$ /hospizdienst.html [R=301,L,QSD]
+RewriteRule ^(57|87|110|119|120|160|170|181|182|192)-0-[^/]*\.html$ /qualifizierung.html [R=301,L,QSD]
+RewriteRule ^61-0-[^/]*\.html$ /kooperationspartner.html [R=301,L,QSD]
+RewriteRule ^(64|83)-0-[^/]*\.html$ /leistungen.html [R=301,L,QSD]
+RewriteRule ^(65|66)-0-[^/]*\.html$ /team.html [R=301,L,QSD]
+RewriteRule ^67-0-[^/]*\.html$ /spenden.html [R=301,L,QSD]
+RewriteRule ^68-0-[^/]*\.html$ /spenden.html#foerdermitglied [R=301,L,QSD,NE]
+RewriteRule ^74-0-[^/]*\.html$ /erwachsene.html [R=301,L,QSD]
+RewriteRule ^75-0-[^/]*\.html$ /familienbegleitung.html [R=301,L,QSD]
+RewriteRule ^(89|143|149|157|162|172)-0-[^/]*\.html$ /trauer.html [R=301,L,QSD]
+RewriteRule ^195-0-[^/]*\.html$ /trauer.html#kindertrauer [R=301,L,QSD,NE]
+RewriteRule ^(116|140|173)-0-[^/]*\.html$ /hospiz-macht-schule.html [R=301,L,QSD]
+RewriteRule ^(174|194)-0-[^/]*\.html$ /letzte-hilfe.html [R=301,L,QSD]
+# Alle übrigen alten Seiten (Aktuelles, Chronik, Presse, Rundbriefe, Berichte)
+RewriteRule ^[0-9]+-[0-9]+-[^/]*\.html$ /aktuelles.html [R=301,L,QSD]
+RewriteRule ^index\.php$ / [R=301,L,QSD]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType text/css "access plus 1 week"
+</IfModule>

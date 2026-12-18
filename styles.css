@@ -397,3 +397,6 @@ footer{padding:48px 0 32px;border-top:1px solid var(--line);}
 .page-header.kinder .zurueck-link{color:var(--orange-deep);}
 .angebot-ende{border-top:1px solid var(--line);padding:36px 0 48px;}
 .angebot-ende .nachbar{font-size:0.938rem;color:var(--ink-soft);margin-bottom:14px;}
+
+/* Unsichtbares Feld gegen Spam in den Formularen */
+.hp-feld { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
